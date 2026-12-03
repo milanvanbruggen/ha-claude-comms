@@ -11,3 +11,12 @@ configuration:
   device_name:
     name: Apparaatnaam
     description: Naam onder Gekoppelde apparaten in Signal.
+  telegram_bot_token:
+    name: Telegram-bottoken
+    description: Token van een eigen bot uit @BotFather. Leeg laten = Telegram uit. Gebruik een bot die nergens anders updates ophaalt.
+  telegram_allowed_chat_ids:
+    name: Toegestane Telegram-chats
+    description: Chat-id's waar de bot mag posten (groepen beginnen met -100). De add-on-pagina toont de id's die de bot heeft gezien.
+  telegram_max_per_day:
+    name: Max. Telegram-berichten per dag
+    description: Harde daglimiet voor berichten via Claude.

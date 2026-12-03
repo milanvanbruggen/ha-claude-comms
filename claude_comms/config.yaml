@@ -1,7 +1,7 @@
 name: Claude Comms
-version: "0.1.1"
+version: "0.2.0"
 slug: claude_comms
-description: Alleen-lezen toegang tot je Signal-berichten voor Claude (MCP)
+description: Signal lezen en (optioneel) Telegram-berichten via een bot voor Claude (MCP)
 url: https://github.com/milanvanbruggen/ha-claude-comms
 arch:
   - aarch64
@@ -19,8 +19,15 @@ options:
   retention_days: 14
   poll_seconds: 60
   device_name: claude-pi
+  telegram_bot_token: ""
+  telegram_allowed_chat_ids: []
+  telegram_max_per_day: 5
 schema:
   mcp_token: password
   retention_days: int(1,90)
   poll_seconds: int(15,600)
   device_name: str
+  telegram_bot_token: password?
+  telegram_allowed_chat_ids:
+    - str
+  telegram_max_per_day: int(1,50)

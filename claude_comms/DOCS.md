@@ -2,7 +2,10 @@
 
 Geeft Claude **alleen-lezen** toegang tot je Signal-berichten. Signal draait hier als gekoppeld apparaat
 (zoals Signal Desktop). Berichten worden lokaal op je Home Assistant opgeslagen en na de bewaartermijn verwijderd.
-Er zit bewust geen functie in om berichten te versturen, te wijzigen of te verwijderen.
+Er zit bewust geen functie in om Signal-berichten te versturen, te wijzigen of te verwijderen.
+
+Optioneel kan Claude via een **eigen Telegram-bot** berichten plaatsen, alleen in chats die jij op de allowlist zet
+en met een daglimiet. Zonder bottoken staat dit uit.
 
 ## Installeren
 1. Configuratie: vul `mcp_token` in met een willekeurige string van minimaal 32 tekens
@@ -27,8 +30,23 @@ Alleen het `/mcp/<token>`-pad is via de tunnel bruikbaar. De statuspagina en QR-
 - `signal_recent_conversations` – activiteit van de afgelopen uren
 - `signal_search` – zoeken in opgeslagen berichten
 - `signal_status` – gezondheid van de koppeling
+- `telegram_status` – bot, toegestane chats en daglimiet (alleen als Telegram aan staat)
+- `telegram_send_message` – plaatst platte tekst als de bot in een chat op de allowlist (alleen als Telegram aan staat)
+
+## Telegram instellen (optioneel)
+1. Maak in Telegram via **@BotFather** een nieuwe bot (`/newbot`) en kopieer de token.
+   Gebruik een bot die nergens anders updates ophaalt (dus niet dezelfde als in de HA-integratie `telegram_bot`).
+2. Moet de bot andere bots bereiken (bijv. een bot in dezelfde groep)? Zet dan in @BotFather voor déze bot
+   **Bot-to-Bot Communication** aan. Standaard zien bots elkaars berichten niet.
+3. Vul `telegram_bot_token` in en herstart de add-on.
+4. Voeg de bot toe aan de groep en stuur daar een bericht. Open de add-on-pagina: onder *Telegram* staat de chat-id
+   (groepen beginnen met `-100`).
+5. Zet die id in `telegram_allowed_chat_ids` en herstart. Naar andere chats weigert de add-on te posten.
+6. Verbind de connector in Claude opnieuw of ververs hem, zodat de twee Telegram-tools verschijnen.
 
 ## Let op
+- Met Telegram aan kan iedereen met de MCP-URL berichten plaatsen in je toegestane chats (binnen de daglimiet).
+  Houd de allowlist zo klein mogelijk.
 - De token in de URL is je enige sleutel. Lekt hij uit, verander hem dan in de configuratie en in Claude.
 - Back-ups van Home Assistant bevatten deze add-on, inclusief de Signal-sleutels en berichten. Bewaar back-ups veilig.
 - Ontkoppel in noodgevallen via Signal op je telefoon → Gekoppelde apparaten.
